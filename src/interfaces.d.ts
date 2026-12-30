@@ -49,6 +49,7 @@ interface Vehicle {
     vin: string;
     engine: string;
     numberPlate: string;
+    fuel: number;
 }
 
 interface Company extends FullAddress {

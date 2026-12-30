@@ -17,13 +17,15 @@ export function getVehicle(vehicle: GetVehicleOptions = {}): Vehicle {
     const vin = generateVin({ base: vehicleObject.vinBase });
     const engine = getEngineType();
     const numberPlate = getRandomNumberPlate({});
+    const fuel = _.random(0, 100);
 
     return {
         brand: vehicleObject.brand,
         model,
         vin,
         engine,
-        numberPlate
+        numberPlate,
+        fuel
     };
 }
 

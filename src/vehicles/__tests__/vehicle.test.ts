@@ -22,6 +22,7 @@ describe('Vehicle Data', () => {
         expect(vehicle.model).toStrictEqual(expect.any(String));
         expect(vehicle.vin).toStrictEqual(expect.any(String));
         expect(vehicle.engine).toStrictEqual(expect.any(String));
+        expect(vehicle.fuel).toStrictEqual(expect.any(Number));
     });
 
     test('return specified brand as a vehicle', function() {
@@ -35,13 +36,35 @@ describe('Vehicle Data', () => {
         expect(vehicle.vin).toStrictEqual(expect.any(String));
         expect(vehicle.engine).toStrictEqual(expect.any(String));
         expect(vehicle.numberPlate).toStrictEqual(expect.any(String));
+        expect(vehicle.fuel).toStrictEqual(expect.any(Number));
     });
 
-    test('vehicle object returns five props', function() {
+    test('vehicle object returns six properties including an integer fuel percentage', function() {
         const vehicle = getVehicle({});
         const objectSize = _.size(vehicle);
-        expect(objectSize).toEqual(5);
+        expect(objectSize).toEqual(6);
         expect(vehicle.numberPlate).toStrictEqual(expect.any(String));
+        expect(Number.isInteger(vehicle.fuel)).toBe(true);
+        expect(vehicle.fuel).toBeGreaterThanOrEqual(0);
+        expect(vehicle.fuel).toBeLessThanOrEqual(100);
+    });
+
+    test.each([0, 100])('allows a fuel level of %i%%', function(boundary) {
+        const random = _.random;
+        const randomSpy = jest.spyOn(_, 'random').mockImplementation((...args) => {
+            if (args[0] === 0 && args[1] === 100) {
+                return boundary;
+            }
+
+            return random(...args);
+        });
+
+        try {
+            expect(getVehicle().fuel).toBe(boundary);
+            expect(randomSpy).toHaveBeenCalledWith(0, 100);
+        } finally {
+            randomSpy.mockRestore();
+        }
     });
 });
 
@@ -51,6 +74,7 @@ describe('Random vehicles', () => {
 
         expect(vehicles).toBeInstanceOf(Array);
         expect(vehicles).toHaveLength(1);
+        expect(vehicles[0].fuel).toStrictEqual(expect.any(Number));
     });
 
     test('returns array of random vehicles if number is a float', function() {
@@ -58,5 +82,10 @@ describe('Random vehicles', () => {
 
         expect(vehicles).toBeInstanceOf(Array);
         expect(vehicles).toHaveLength(3);
+        for (const vehicle of vehicles) {
+            expect(Number.isInteger(vehicle.fuel)).toBe(true);
+            expect(vehicle.fuel).toBeGreaterThanOrEqual(0);
+            expect(vehicle.fuel).toBeLessThanOrEqual(100);
+        }
     });
 });

@@ -24,7 +24,8 @@ const vehicles = getVehicles();
 //     model: 'F-TYPE',
 //     vin: 'SAJWA0HP2DM522159',
 //     engine: 'autogas',
-//     numberPlate: 'XE5607'
+//     numberPlate: 'XE5607',
+//     fuel: 73
 //   }
 // ]
 
@@ -96,6 +97,8 @@ const company = getCompany();
 `getVehicle({brand?})` : arguments:: `brand` optional
 
 `getVehicles({quantity?})` : arguments:: `quantity` Number
+
+Each vehicle returned by `getVehicle()` or `getVehicles()` includes `fuel`, an integer percentage from 0 (empty) to 100 (full), inclusive.
 
 ### Company:
 
